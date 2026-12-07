@@ -1,0 +1,31 @@
+Question: Is there any useful auto-complete feature in the oc client or an “oc client with expaned logic”?
+
+Use case:
+
+1. typing: oc get network-a <tab>
+2. shows me options, i.e. network-attachment-definitions
+3. oc get network-attachment-definitions -n <tab>
+4. show me all / or just user created namespaces
+5. :rocket_:
+
+### Setup by Shell
+
+#### Bash (Linux)
+
+Ensure the `bash-completion` package is installed_
+```bash
+echo 'source <(oc completion bash)' >> ~/.bashrc
+source ~/.bashrc
+
+#### Zsh (Linux)
+Add to ~/.zshrc:
+autoload -Uz compinit
+compinit
+source <(oc completion zsh)
+compdef _oc oc
+
+#### PowerShell (Windows / macOS / Linux)
+# Create completion script and append execution to profile
+New-Item -ItemType Directory -Force -Path "$HOME\.kube"
+oc completion powershell > "$HOME\.kube\completion.ps1"
+Add-Content $PROFILE "if (Get-Command oc -ErrorAction SilentlyContinue) { . `"$HOME\.kube\completion.ps1`" }"
